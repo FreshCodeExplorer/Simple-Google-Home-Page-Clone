@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search Clone</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <style>
+    :root {
+  --bg: #ffffff;
+  --text: #202124;
+  --secondary: #5f6368;
+  --search-bg: #ffffff;
+  --footer-bg: #f2f2f2;
+  --accent: #1a73e8;
+}
+
+body.dark {
+  --bg: #202124;
+  --text: #e8eaed;
+  --secondary: #9aa0a6;
+  --search-bg: #303134;
+  --footer-bg: #171717;
+  --accent: #8ab4f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font: 16px/1.4 "Roboto", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
+
+/* Header */
+header {
+  display: flex; justify-content: flex-end; padding: 12px 16px;
+  font-size: 14px;
+}
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px;
+}
+nav a:hover { text-decoration: underline; }
+
+.signin {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-weight: 500;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.signin:hover { filter: brightness(0.95); }
+
+.theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  margin: 0 4px;
+}
+
+/* Layout */
+.wrap {
+  min-height: calc(100svh - 100px);
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+}
+main { display: grid; justify-items: center; gap: 24px; }
+.logo { height: 92px; }
+
+/* Search Box */
+.search {
+  display: flex;
+  align-items: center;
+  width: min(640px, 92vw);
+  border: 1px solid #dadce0;
+  border-radius: 24px;
+  padding: 10px 14px;
+  background: var(--search-bg);
+  transition: box-shadow .15s ease, border-color .15s ease, background .3s;
+}
+.search:hover,
+.search:focus-within {
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.06);
+  border-color: transparent;
+}
+.search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text);
+  background: transparent;
+}
+.icon svg { width: 20px; height: 20px; }
+
+/* Buttons */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  background: #f8f9fa;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s;
+}
+body.dark .btn { background: #3c4043; color: #e8eaed; }
+.btn:hover { background: #f1f3f4; }
+body.dark .btn:hover { background: #5f6368; }
+
+/* Footer */
+footer {
+  background: var(--footer-bg);
+  color: var(--secondary);
+  font-size: 14px;
+  border-top: 1px solid #e4e4e4;
+  transition: background .3s;
+}
+.country { padding: 14px 24px; border-bottom: 1px solid #e4e4e4; }
+.foot-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+}
+.foot-links a { color: inherit; text-decoration: none; padding: 4px 6px; }
+.foot-links a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .logo { height: 72px; }
+  .search { padding: 8px 12px; }
+}
+
+  </style>
+  <header>
+    <nav aria-label="Top navigation">
+      <a href="#">Gmail</a>
+      <a href="#">Images</a>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle color theme">🌙</button>
+      <a class="signin" href="#">Sign in</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <!-- Logo -->
+      <svg class="logo" viewBox="0 0 272 92" xmlns="http://www.w3.org/2000/svg" aria-label="Search Clone">
+        <text x="0" y="70" font-family="Roboto, Arial, sans-serif" font-size="72" font-weight="500" letter-spacing="-2">
+          <tspan fill="#4285F4">S</tspan><tspan fill="#EA4335">e</tspan><tspan fill="#FBBC05">a</tspan>
+          <tspan fill="#4285F4">r</tspan><tspan fill="#34A853">c</tspan><tspan fill="#EA4335">h</tspan>
+        </text>
+      </svg>
+
+      <!-- Search Box -->
+      <form class="search" id="searchForm" role="search" aria-label="Search the web">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="#9aa0a6"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.71.71l.27.28v.79L20 21.5 21.5 20l-6-6zM6.5 11a4.5 4.5 0 1 1 9 0a4.5 4.5 0 0 1-9 0z"/></svg>
+        </span>
+        <input id="searchInput" type="search" aria-label="Search" autocomplete="off" placeholder="Search…" required />
+      </form>
+
+      <div class="actions">
+        <button class="btn" type="submit" form="searchForm">Google Search</button>
+        <button class="btn" type="button" id="feelingLucky">I'm Feeling Lucky</button>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="country">India</div>
+    <div class="foot-links">
+      <div class="left">
+        <a href="#">About</a>
+        <a href="#">Business</a>
+        <a href="#">How Search Works</a>
+      </div>
+      <div class="right">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
